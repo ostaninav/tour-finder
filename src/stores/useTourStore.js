@@ -17,7 +17,7 @@ export const useTourStore = defineStore('tour', {
         duration: 7,
         price: 85000,
         date: '2025-06',
-        image: 'https://picsum.photos/id/24/300/200'
+        image: '/img/tour.png'
       },
       {
         id: 2,
@@ -28,7 +28,7 @@ export const useTourStore = defineStore('tour', {
         duration: 10,
         price: 320000,
         date: '2025-01',
-        image: 'https://picsum.photos/id/180/300/200'
+        image: '/img/tour.png'
       },
       {
         id: 3,
@@ -39,7 +39,7 @@ export const useTourStore = defineStore('tour', {
         duration: 8,
         price: 190000,
         date: '2025-04',
-        image: 'https://picsum.photos/id/26/300/200'
+        image: '/img/tour.png'
       },
       {
         id: 4,
@@ -50,7 +50,7 @@ export const useTourStore = defineStore('tour', {
         duration: 14,
         price: 150000,
         date: '2025-03',
-        image: 'https://picsum.photos/id/16/300/200'
+        image: '/img/tour.png'
       },
       {
         id: 5,
@@ -61,7 +61,7 @@ export const useTourStore = defineStore('tour', {
         duration: 12,
         price: 270000,
         date: '2025-05',
-        image: 'https://picsum.photos/id/20/300/200'
+        image: '/img/tour.png'
       },
       {
         id: 6,
@@ -72,14 +72,13 @@ export const useTourStore = defineStore('tour', {
         duration: 9,
         price: 420000,
         date: '2025-02',
-        image: 'https://picsum.photos/id/42/300/200'
+        image: '/img/tour.png'
       }
     ],
 
     // Купленные туры
     myTours: [],
 
-    // Параметры поиска
     search: {
       country: '',
       city: '',
@@ -93,7 +92,9 @@ export const useTourStore = defineStore('tour', {
   getters: {
     isLoggedIn: (state) => !!state.role,
     isAdmin: (state) => state.role === 'admin',
+
     countries: () => ['Турция', 'Швейцария', 'Италия', 'Непал', 'Испания', 'Танзания'],
+
     citiesByCountry: () => ({
       'Турция': ['Анталья', 'Стамбул', 'Бодрум'],
       'Швейцария': ['Церматт', 'Женева', 'Цюрих'],
@@ -102,11 +103,15 @@ export const useTourStore = defineStore('tour', {
       'Испания': ['Барселона', 'Мадрид', 'Валенсия'],
       'Танзания': ['Серенгети', 'Дар-эс-Салам', 'Аруша']
     }),
+
+    
     cities: (state) => {
+      const store = useTourStore()
       return state.search.country
-        ? this.citiesByCountry[state.search.country] || []
+        ? store.citiesByCountry[state.search.country] || []
         : []
     },
+
     filteredTours: (state) => {
       return state.tours.filter(tour => {
         const matchesCountry = !state.search.country || tour.country === state.search.country
@@ -115,6 +120,7 @@ export const useTourStore = defineStore('tour', {
         return matchesCountry && matchesCity && matchesDate
       })
     },
+
     formatDate: () => (dateStr) => {
       if (!dateStr) return ''
       const [year, month] = dateStr.split('-')
